@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Campus Hub | Connecting International Students</title>
+  <meta name="description" content="A premium academic and community platform for international students to connect, share resources, find housing, and navigate campus life.">
+  
+  <!-- Typography (Inter for clean UI, Playfair Display for academic serif headers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium UI Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Global Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="logo-text">Global Campus <span class="logo-accent">Hub</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="desktop-nav">
+        <a href="#home" class="nav-link" id="nav-home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#community" class="nav-link" id="nav-community"><i class="fa-solid fa-users"></i> Community</a>
+        <a href="#post" class="nav-link" id="nav-post"><i class="fa-solid fa-pen-to-square"></i> Share Post</a>
+        <a href="#mypage" class="nav-link" id="nav-mypage"><i class="fa-solid fa-user-check"></i> My Page</a>
+      </nav>
+
+      <!-- Right Header Actions (Auth / Profile) -->
+      <div class="header-actions">
+        <!-- Logged Out Button -->
+        <a href="#login" class="btn btn-primary" id="btn-login-header">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+        
+        <!-- Logged In Dropdown -->
+        <div class="profile-dropdown" id="profile-menu" style="display: none;">
+          <button class="profile-trigger" id="profile-trigger-btn">
+            <img id="user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Profile" class="avatar-img">
+            <span class="username-display" id="user-name-header">Student</span>
+            <i class="fa-solid fa-chevron-down caret"></i>
+          </button>
+          <div class="dropdown-menu" id="dropdown-menu-list">
+            <a href="#mypage" class="dropdown-item"><i class="fa-solid fa-id-card"></i> My Profile</a>
+            <a href="#mypage?tab=favorites" class="dropdown-item"><i class="fa-solid fa-bookmark"></i> Favorites</a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item logout-btn" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Toggle Button -->
+        <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu overlay -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">Global Campus Hub</span>
+      <button class="drawer-close" id="drawer-close-btn">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#home" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#community" class="drawer-link"><i class="fa-solid fa-users"></i> Community</a>
+      <a href="#post" class="drawer-link"><i class="fa-solid fa-pen-to-square"></i> Share Post</a>
+      <a href="#mypage" class="drawer-link"><i class="fa-solid fa-user-check"></i> My Page</a>
+      <div class="drawer-divider"></div>
+      <div id="mobile-drawer-auth">
+        <!-- Dynamically injected login/logout link -->
+      </div>
+    </nav>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main View Render Target Container -->
+  <main id="view-container" class="main-content">
+    <!-- Dynamic page views are injected here -->
+    <div class="page-loader">
+      <div class="spinner"></div>
+      <p>Loading Global Campus Hub...</p>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">
+          <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span class="logo-text">Global Campus <span class="logo-accent">Hub</span></span>
+        </a>
+        <p class="footer-description">
+          Connecting and empowering international students worldwide. Navigating campus life, academics, housing, and integration together.
+        </p>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-column">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#home">About Hub</a></li>
+            <li><a href="#community">Community Feed</a></li>
+            <li><a href="#post">Create Post</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support Resources</h4>
+          <ul>
+            <li><a href="#community?category=Visas">Visa Guidance</a></li>
+            <li><a href="#community?category=Housing">Housing Search</a></li>
+            <li><a href="#community?category=Academics">Academic Success</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Contact & Info</h4>
+          <ul>
+            <li><a href="mailto:support@globalcampushub.edu"><i class="fa-solid fa-envelope"></i> contact@globalcampushub.edu</a></li>
+            <li><span><i class="fa-solid fa-location-dot"></i> International Student Office</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Global Campus Hub. Built for international students, by international students.</p>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
